@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.smarttask.controller.TaskController"
+            styleClass="root-pane"
+            prefWidth="960" prefHeight="680">
+
+    <!-- ─── Top: Header + Filter Bar ─────────────────────────────── -->
+    <top>
+        <VBox spacing="0" styleClass="top-section">
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" styleClass="header-bar" spacing="12">
+                <padding><Insets top="14" bottom="14" left="24" right="24"/></padding>
+                <Label text="Smart Task Manager" styleClass="app-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="clockLabel" styleClass="clock-label"/>
+                <Button fx:id="themeToggleBtn" text="☀ Light" onAction="#handleToggleTheme"
+                        styleClass="btn-theme-toggle"/>
+            </HBox>
+
+            <!-- Filter Bar -->
+            <HBox alignment="CENTER_LEFT" styleClass="filter-bar" spacing="10">
+                <padding><Insets top="8" bottom="8" left="24" right="24"/></padding>
+
+                <Label text="Filter:" styleClass="filter-label"/>
+                <ComboBox fx:id="filterPriorityCombo" promptText="Priority" prefWidth="120"/>
+                <ComboBox fx:id="filterStatusCombo" promptText="Status" prefWidth="120"/>
+                <ComboBox fx:id="filterCategoryCombo" promptText="Category" prefWidth="120"/>
+                <DatePicker fx:id="filterDeadlinePicker" promptText="Deadline" prefWidth="140"/>
+                <Button text="Apply" onAction="#handleApplyFilter" styleClass="btn-filter"/>
+                <Button text="Clear" onAction="#handleClearFilter" styleClass="btn-filter-clear"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label fx:id="taskCountLabel" styleClass="task-count-label" text="0 tasks"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- ─── Center: Task Table + Side Chart ──────────────────────── -->
+    <center>
+        <HBox spacing="0">
+            <!-- Task Table (left, flexible) -->
+            <VBox styleClass="table-container" HBox.hgrow="ALWAYS">
+                <padding><Insets top="8" bottom="8" left="24" right="12"/></padding>
+                <TableView fx:id="taskTable" VBox.vgrow="ALWAYS" styleClass="task-table">
+                    <columns>
+                        <TableColumn fx:id="colTitle"    text="Title"    prefWidth="170"/>
+                        <TableColumn fx:id="colCategory" text="Category" prefWidth="100"/>
+                        <TableColumn fx:id="colPriority" text="Priority" prefWidth="90"/>
+                        <TableColumn fx:id="colDeadline" text="Deadline" prefWidth="155"/>
+                        <TableColumn fx:id="colStatus"   text="Status"   prefWidth="105"/>
+                        <TableColumn fx:id="colCreated"  text="Created"  prefWidth="155"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No tasks yet — click  ＋ Add Task  to get started!" styleClass="placeholder-label"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <!-- Side Panel: Charts -->
+            <VBox styleClass="chart-panel" spacing="12" prefWidth="250" minWidth="250" maxWidth="250">
+                <padding><Insets top="8" bottom="8" left="8" right="16"/></padding>
+
+                <Label text="Task Overview" styleClass="chart-title"/>
+
+                <PieChart fx:id="statusPieChart" prefHeight="200" legendVisible="true"
+                          animated="true" styleClass="status-chart"/>
+
+                <Label text="By Category" styleClass="chart-title"/>
+
+                <PieChart fx:id="categoryPieChart" prefHeight="200" legendVisible="true"
+                          animated="true" styleClass="category-chart"/>
+            </VBox>
+        </HBox>
+    </center>
+
+    <!-- ─── Bottom: Action Buttons ───────────────────────────────── -->
+    <bottom>
+        <HBox alignment="CENTER" styleClass="action-bar" spacing="16">
+            <padding><Insets top="12" bottom="12" left="24" right="24"/></padding>
+            <Button text="＋ Add Task"       onAction="#handleAddTask"       styleClass="btn-add"/>
+            <Button text="✎ Edit Task"       onAction="#handleEditTask"      styleClass="btn-edit"/>
+            <Button text="✓ Mark Completed"  onAction="#handleMarkCompleted" styleClass="btn-complete"/>
+            <Button text="✕ Delete Task"     onAction="#handleDeleteTask"    styleClass="btn-delete"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

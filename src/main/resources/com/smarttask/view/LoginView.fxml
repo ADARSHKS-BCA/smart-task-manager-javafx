@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.smarttask.controller.LoginController"
+           styleClass="login-root"
+           prefWidth="960" prefHeight="640">
+
+    <!-- ─── Background Decorative Circles ─────────────────────────── -->
+    <Circle radius="200" styleClass="bg-circle-1" translateX="-380" translateY="-220"
+            mouseTransparent="true" managed="false"/>
+    <Circle radius="140" styleClass="bg-circle-2" translateX="400" translateY="250"
+            mouseTransparent="true" managed="false"/>
+    <Circle radius="80" styleClass="bg-circle-3" translateX="350" translateY="-280"
+            mouseTransparent="true" managed="false"/>
+
+    <!-- ─── Login Card ────────────────────────────────────────────── -->
+    <VBox styleClass="login-card" alignment="CENTER" spacing="0" maxWidth="420" maxHeight="560">
+        <padding><Insets top="40" bottom="40" left="40" right="40"/></padding>
+
+        <!-- App Title -->
+        <Label text="📋" styleClass="login-icon"/>
+        <Label text="Smart Task Manager" styleClass="login-title"/>
+        <Label text="Organize. Prioritize. Accomplish." styleClass="login-subtitle"/>
+
+        <!-- Tab-like toggle: Login / Sign Up -->
+        <HBox alignment="CENTER" spacing="0" styleClass="auth-toggle">
+            <VBox.margin><Insets top="28"/></VBox.margin>
+            <Button fx:id="loginTabBtn" text="Login" onAction="#handleLoginTab"
+                    styleClass="auth-tab, auth-tab-active"/>
+            <Button fx:id="signupTabBtn" text="Sign Up" onAction="#handleSignupTab"
+                    styleClass="auth-tab"/>
+        </HBox>
+
+        <!-- ─── Login Form ──────────────────────────────────────── -->
+        <VBox fx:id="loginPane" spacing="14" alignment="CENTER">
+            <VBox.margin><Insets top="24"/></VBox.margin>
+
+            <TextField fx:id="loginUsername" promptText="Username" styleClass="auth-field"/>
+            <PasswordField fx:id="loginPassword" promptText="Password" styleClass="auth-field"/>
+
+            <Button text="Login →" onAction="#handleLogin" styleClass="auth-btn" maxWidth="1.7976931348623157E308">
+                <VBox.margin><Insets top="8"/></VBox.margin>
+            </Button>
+        </VBox>
+
+        <!-- ─── Sign Up Form (hidden by default) ────────────────── -->
+        <VBox fx:id="signupPane" spacing="14" alignment="CENTER" visible="false" managed="false">
+            <VBox.margin><Insets top="24"/></VBox.margin>
+
+            <TextField fx:id="signupFullName" promptText="Full Name" styleClass="auth-field"/>
+            <TextField fx:id="signupUsername" promptText="Username" styleClass="auth-field"/>
+            <PasswordField fx:id="signupPassword" promptText="Password" styleClass="auth-field"/>
+            <PasswordField fx:id="signupConfirm" promptText="Confirm Password" styleClass="auth-field"/>
+
+            <Button text="Create Account →" onAction="#handleSignup" styleClass="auth-btn" maxWidth="1.7976931348623157E308">
+                <VBox.margin><Insets top="8"/></VBox.margin>
+            </Button>
+        </VBox>
+
+        <!-- Status Message -->
+        <Label fx:id="statusLabel" styleClass="auth-status" wrapText="true">
+            <VBox.margin><Insets top="16"/></VBox.margin>
+        </Label>
+    </VBox>
+
+</StackPane>

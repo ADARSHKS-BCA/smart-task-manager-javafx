@@ -1,0 +1,22 @@
+[
+  {
+    "id": "8a0b8fec-d68d-4698-9c15-5d10511332d2",
+    "title": "TRADING",
+    "description": "DO THE TRADES PROPERLY",
+    "priority": "LOW",
+    "category": "OTHER",
+    "deadline": "2026-03-11T12:00:00",
+    "status": "COMPLETED",
+    "createdTimestamp": "2026-03-10T21:28:52.2667476"
+  },
+  {
+    "id": "6e956fe7-94c9-47a1-a6bb-aa102625a4b4",
+    "title": "RUNNING",
+    "description": "go FOR A RUN",
+    "priority": "HIGH",
+    "category": "PERSONAL",
+    "deadline": "2026-03-12T12:00:00",
+    "status": "COMPLETED",
+    "createdTimestamp": "2026-03-10T21:47:47.0015076"
+  }
+]

@@ -1,0 +1,199 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Smart Task Manager – Light Theme Override
+   Layered on top of styles.css via dynamic CSS swapping
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Root ─────────────────────────────────────────────────────────────── */
+.root-pane {
+    -fx-background-color: #f0f2f5;
+}
+
+/* ─── Header ───────────────────────────────────────────────────────────── */
+.header-bar {
+    -fx-background-color: linear-gradient(to right, #6c5ce7, #a855f7);
+    -fx-border-color: transparent;
+}
+
+.app-title {
+    -fx-text-fill: white;
+}
+
+.clock-label {
+    -fx-text-fill: rgba(255, 255, 255, 0.8);
+}
+
+.btn-theme-toggle {
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+    -fx-text-fill: white;
+    -fx-border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-theme-toggle:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.35);
+}
+
+/* ─── Filter Bar ───────────────────────────────────────────────────────── */
+.filter-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #e0e0e0 transparent;
+}
+
+.filter-label {
+    -fx-text-fill: #555;
+}
+
+.filter-bar .combo-box {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #d0d3e3;
+}
+
+.filter-bar .combo-box .list-cell {
+    -fx-text-fill: #333;
+    -fx-background-color: transparent;
+}
+
+.filter-bar .combo-box-popup .list-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d0d3e3;
+}
+
+.filter-bar .combo-box-popup .list-cell {
+    -fx-text-fill: #333;
+    -fx-background-color: #ffffff;
+}
+
+.filter-bar .combo-box-popup .list-cell:hover {
+    -fx-background-color: #ede7f6;
+}
+
+.filter-bar .date-picker {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #d0d3e3;
+}
+
+.filter-bar .date-picker .text-field {
+    -fx-text-fill: #333;
+}
+
+.task-count-label {
+    -fx-text-fill: #888;
+}
+
+/* ─── Task Table ───────────────────────────────────────────────────────── */
+.task-table .column-header-background {
+    -fx-background-color: #ffffff;
+}
+
+.task-table .filler {
+    -fx-background-color: #ffffff;
+}
+
+.task-table .column-header-background .filler {
+    -fx-background-color: transparent;
+}
+
+.task-table .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #e0e0e0 transparent;
+}
+
+.task-table .column-header .label {
+    -fx-text-fill: #777;
+}
+
+.task-table .table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #f0f0f0 transparent;
+}
+
+.task-table .table-row-cell:hover {
+    -fx-background-color: #f5f0ff;
+}
+
+.task-table .table-row-cell:selected {
+    -fx-background-color: #ede7f6;
+}
+
+.task-table .table-row-cell:selected .table-cell {
+    -fx-text-fill: #333;
+}
+
+.task-table .table-cell {
+    -fx-text-fill: #444;
+}
+
+.task-table .table-row-cell:empty {
+    -fx-background-color: #f8f9fa;
+}
+
+.placeholder-label {
+    -fx-text-fill: #aaa;
+}
+
+/* ─── Overdue rows (light mode) ────────────────────────────────────────── */
+.row-overdue {
+    -fx-background-color: #fff0f0;
+}
+
+.row-overdue:hover {
+    -fx-background-color: #ffe0e0;
+}
+
+.row-overdue .table-cell {
+    -fx-text-fill: #c0392b;
+}
+
+/* ─── Scroll Bars ──────────────────────────────────────────────────────── */
+.scroll-bar .thumb {
+    -fx-background-color: #d0d3e3;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #a5a8c0;
+}
+
+/* ─── Action Bar ───────────────────────────────────────────────────────── */
+.action-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e0e0e0 transparent transparent transparent;
+}
+
+/* ─── Chart Panel ──────────────────────────────────────────────────────── */
+.chart-panel {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e8e8e8;
+}
+
+.chart-title {
+    -fx-text-fill: #555;
+}
+
+.status-chart .chart-title,
+.category-chart .chart-title {
+    -fx-text-fill: #555;
+}
+
+.chart-legend-item-text {
+    -fx-text-fill: #555;
+}
+
+/* ─── Dialogs ──────────────────────────────────────────────────────────── */
+.dialog-pane {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d0d3e3;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #f5f0ff;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: #333;
+}
+
+/* ─── Tooltip ──────────────────────────────────────────────────────────── */
+.tooltip {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #333;
+    -fx-border-color: #d0d3e3;
+}
